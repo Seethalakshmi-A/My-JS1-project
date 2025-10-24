@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Photo Gallery</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f8f8f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #displayArea {
+      width: 600px;
+      height: 400px;
+      background-color: #e0e0e0;
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      font-size: 1.5em;
+      border: 3px solid #ccc;
+      background-size: cover;
+      background-position: center;
+      border-radius: 8px;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .gallery img {
+      width: 150px;
+      height: 100px;
+      border-radius: 6px;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      outline: none;
+    }
+
+    .gallery img:hover,
+    .gallery img:focus {
+      transform: scale(1.05);
+      border-color: #333;
+    }
+  </style>
+</head>
+
+<body onload="initializeGallery()">
+  <h1>Interactive Photo Gallery</h1>
+
+  <!-- Large display area -->
+  <div id="displayArea">
+    Hover or focus on a photo below
+  </div>
+
+  <!-- Thumbnails -->
+  <div class="gallery">
+    <img src="mountain.webp" alt="Snowy mountain landscape" />
+    <img src="dog.jpg" alt="Dog sitting on green grass" />
+    <img src="sun.jpeg" alt="Ocean waves crashing at sunset" />
+    <img src="sunlit.jpg" alt="Sunlight filtering through dense forest" />
+    <img src="skyline.jpg" alt="City skyline at night with lights" />
+    <img src="calmlake.jpg" alt="Calm lake reflecting the mountains" />
+  </div>
+
+  <script>
+    // Called when page loads
+    function initializeGallery() {
+      console.log("Page loaded – initializeGallery() running...");
+      addTabFocus();
+      addImageListeners();
+    }
+
+    // Adds tabindex to all gallery images for keyboard access
+    function addTabFocus() {
+      const images = document.querySelectorAll(".gallery img");
+      for (let i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+      }
+      console.log("Tabindex added to all images for keyboard focus.");
+    }
+
+    // Adds event listeners for mouse and keyboard interaction
+    function addImageListeners() {
+      const displayArea = document.getElementById("displayArea");
+      const images = document.querySelectorAll(".gallery img");
+
+      images.forEach((img) => {
+        // When mouse is over image
+        img.addEventListener("mouseover", function () {
+          console.log("Mouse over: " + img.alt);
+          displayArea.textContent = img.alt;
+          displayArea.style.backgroundImage = `url('${img.src}')`;
+        });
+
+        // When mouse leaves image
+        img.addEventListener("mouseleave", function () {
+          console.log("Mouse left: " + img.alt);
+          displayArea.textContent = "Hover or focus on a photo below";
+          displayArea.style.backgroundImage = "";
+        });
+
+        // When image gains focus (keyboard navigation)
+        img.addEventListener("focus", function () {
+          console.log("Focus gained: " + img.alt);
+          displayArea.textContent = img.alt;
+          displayArea.style.backgroundImage = `url('${img.src}')`;
+        });
+
+        // When image loses focus (blur)
+        img.addEventListener("blur", function () {
+          console.log("Focus lost: " + img.alt);
+          displayArea.textContent = "Hover or focus on a photo below";
+          displayArea.style.backgroundImage = "";
+        });
+      });
+    }
+  </script>
+</body>
+</html>
